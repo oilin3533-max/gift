@@ -1,0 +1,254 @@
+*{box-sizing:border-box}
+:root{--paper:#f5f0e7;--burgundy:#722c35;--green:#244735;--gold:#c9a66b;--ink:#302c27}
+html,body{margin:0;min-height:100%;background:var(--paper)}
+body{font-family:"DM Sans",sans-serif;color:var(--ink)}
+.scene{position:relative;min-height:100vh;overflow:hidden;padding:38px clamp(22px,5vw,76px) 25px;background:radial-gradient(ellipse at 78% 48%,rgba(201,166,107,.16),transparent 35%),radial-gradient(ellipse at 18% 80%,rgba(114,44,53,.06),transparent 30%),var(--paper)}
+.scene:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.composition{position:relative;z-index:1;min-height:calc(100vh - 78px);display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:2vw;max-width:1500px;margin:auto}
+.copy{position:relative;z-index:4;padding:0 0 3vh 1vw}
+.back-link{display:inline-block;margin-bottom:35px;color:var(--green);font-size:11px;text-decoration:none;letter-spacing:.08em}
+h1{margin:0;color:#9a573d;font:600 clamp(58px,7.5vw,112px)/.83 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em}
+.instruction{margin:clamp(42px,8vh,100px) 0 0;color:#9a573d;font:clamp(26px,3.2vw,44px)/1.05 "Cormorant Garamond",serif;letter-spacing:-.03em}
+.copy-flourish{margin-top:28px;color:var(--gold);font-size:23px}
+.tree-stage{position:relative;height:min(88vh,850px);min-height:570px;display:flex;align-items:center;justify-content:center}
+.tree-glow{position:absolute;width:75%;height:70%;top:18%;left:13%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,218,142,.27),rgba(255,218,142,0) 68%);filter:blur(18px)}
+.real-tree{position:relative;z-index:1;width:min(100%,650px);height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 15px 12px rgba(51,37,22,.13))}
+.tree-gift{position:absolute;z-index:3;display:block;text-decoration:none;transform-origin:50% -22px;transition:filter .25s,transform .25s;filter:drop-shadow(0 4px 4px rgba(30,20,10,.22))}
+.tree-gift:hover,.tree-gift:focus-visible{transform:scale(1.09) rotate(-2deg);filter:drop-shadow(0 0 12px rgba(227,180,83,.9));outline:none;animation:swing .65s ease-in-out}
+.hanging-string{position:absolute;left:50%;top:-31px;height:34px;width:1px;background:linear-gradient(#b58a4c,#e6c88d);box-shadow:0 0 2px #fff}
+.envelope{left:31%;top:21%;}.calendar{left:47%;top:42%;}.present{left:23%;top:66%;}.cassette{right:11%;top:67%}
+.mini-envelope{display:block;position:relative;width:142px;height:92px;background:linear-gradient(145deg,#fffefa,#e9e0d3);border:1px solid #d5c8b6;box-shadow:inset 0 0 0 4px rgba(255,255,255,.45)}
+.mini-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#d5c9bb 50%,transparent 50.8%),linear-gradient(215deg,transparent 49.5%,#d5c9bb 50%,transparent 50.8%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.mini-envelope i{position:absolute;left:50%;top:48%;width:31px;height:31px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#c65a50,#842b31 72%);border:2px solid #d6ad73;z-index:2}
+.mini-envelope b{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);font-size:9px;color:#e8c88d}
+.mini-calendar{display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:132px;background:#f7f0e4;border:1px solid #d5c2a5;border-top:13px solid #a77b55;box-shadow:0 4px 8px #3a291b30;color:#79563f;transform:rotate(1deg)}
+.mini-calendar b{font-size:10px;letter-spacing:.12em}.mini-calendar strong{font:600 55px/.95 "Cormorant Garamond",serif;color:#8c4c43}.mini-calendar small{font-size:7px;letter-spacing:.12em}
+.mini-box{display:block;position:relative;width:154px;height:116px;background:repeating-linear-gradient(0deg,#ead9b5 0 24px,#b84a45 24px 47px);border:2px solid #9c443e;box-shadow:inset 0 0 0 4px #ffffff25}
+.mini-box:before{content:"";position:absolute;left:0;right:0;top:38px;height:23px;background:#31563c}
+.mini-box:after{content:"";position:absolute;left:65px;top:0;bottom:0;width:23px;background:#31563c}
+.mini-box i{position:absolute;z-index:2;left:55px;top:-29px;width:42px;height:35px;border:7px solid #31563c;border-radius:50% 50% 0 50%;transform:rotate(25deg)}
+.mini-box b{position:absolute;z-index:3;left:70px;top:44px;color:#fff2d4;font:24px "Cormorant Garamond",serif}
+.mini-box em{position:absolute;z-index:4;left:67px;top:28px;width:18px;height:18px;background:#c9a66b;border-radius:50%}
+.mini-cassette{display:block;position:relative;width:172px;height:104px;border-radius:7px;background:linear-gradient(#292929 0 14%,#e9e4d9 14% 69%,#a9a095 69% 100%);border:4px solid #292929;box-shadow:inset 0 0 0 2px #777}
+.mini-cassette:before{content:"";position:absolute;left:0;right:0;top:22px;height:13px;background:#c84d42;border-top:3px solid #e5a45d;border-bottom:3px solid #e5a45d}
+.mini-cassette b,.mini-cassette i{position:absolute;top:48px;width:31px;height:31px;border:5px solid #333;border-radius:50%;background:radial-gradient(circle,#b7b1a5 0 22%,#444 25% 100%)}
+.mini-cassette b{left:29px}.mini-cassette i{right:29px}
+.mini-cassette em{position:absolute;left:67px;right:67px;bottom:8px;height:7px;background:#292929;border-radius:3px}
+.top-decor{position:absolute;z-index:2;inset:0 0 auto;height:190px;pointer-events:none;color:#c9a66b}
+.hanging{position:absolute;top:0;height:120px;border-left:1px solid #c9a66b;padding:112px 0 0 0;font-size:23px}
+.h1{left:5%;height:170px}.h2{left:13%;height:95px}.h3{left:86%;height:140px}.h4{left:94%;height:180px}.h5{left:22%;height:75px}.h6{left:77%;height:90px}
+.mini-tree{position:absolute;top:110px;font-size:36px;color:#a77b42;transform:scaleX(1.4)}.mt1{left:2%}.mt2{right:3%}
+.mini-gift{position:absolute;top:55px;font-size:29px;color:#c9a66b}.mg1{left:9%}.mg2{right:10%}
+footer{position:relative;z-index:2;text-align:center;color:#9b8d79;font-size:9px;letter-spacing:.2em;padding:0 0 5px}footer span{color:var(--gold);padding-left:8px}
+@keyframes swing{0%,100%{rotate:0deg}25%{rotate:4deg}65%{rotate:-3deg}}
+@media(max-width:760px){.scene{padding:24px 18px 20px}.composition{display:flex;flex-direction:column;gap:0;min-height:auto}.copy{width:100%;padding:36px 8px 0}.back-link{margin-bottom:22px}h1{font-size:clamp(55px,13vw,84px)}.instruction{margin-top:22px;font-size:29px}.copy-flourish{display:none}.tree-stage{width:100%;height:610px;min-height:0;margin-top:-4px}.real-tree{width:100%;max-width:520px}.envelope{left:25%;top:19%}.calendar{left:47%;top:39%}.present{left:10%;top:64%}.cassette{right:2%;top:66%}.mini-envelope{width:102px;height:67px}.mini-calendar{width:83px;height:100px}.mini-calendar strong{font-size:42px}.mini-box{width:111px;height:86px}.mini-box:before{top:28px}.mini-box:after{left:45px;width:18px}.mini-box i{left:38px}.mini-box b{left:49px;top:33px}.mini-cassette{width:125px;height:78px}.mini-cassette b,.mini-cassette i{top:35px;width:23px;height:23px}.mini-cassette b{left:19px}.mini-cassette i{right:19px}.mini-cassette em{left:48px;right:48px}.hanging{height:75px;padding-top:70px}.h1{height:110px}.h3{height:105px}.h4{height:125px}footer{font-size:8px}}
+@media(max-width:390px){.tree-stage{height:510px}.mini-envelope{width:87px;height:58px}.mini-calendar{width:73px;height:90px}.mini-box{width:96px;height:75px}.mini-cassette{width:110px;height:69px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Ajuste fino dos ornamentos: menores, leves e integrados aos galhos */
+.tree-gift{filter:drop-shadow(0 2px 3px rgba(30,20,10,.20));}
+.tree-gift:hover,.tree-gift:focus-visible{transform:scale(1.055) rotate(-1deg);filter:drop-shadow(0 0 8px rgba(227,180,83,.75));}
+.hanging-string{top:-23px;height:25px;opacity:.9}
+.envelope{left:35%;top:22%}
+.calendar{left:50%;top:42%}
+.present{left:22%;top:65%}
+.cassette{right:12%;top:66%}
+.ornament-image{display:block;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(32,20,12,.22));}
+.letter-image{width:82px;height:58px}
+.gift-image{width:82px;height:82px}
+.cassette-image{width:96px;height:64px;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.25) drop-shadow(0 2px 3px rgba(32,20,12,.22));}
+.mini-calendar{width:70px;height:91px;padding:5px 5px 6px;border:1px solid #cdb99b;border-top:7px solid #a77b55;background:linear-gradient(145deg,#fbf6eb,#e8dcc8);box-shadow:0 3px 6px rgba(58,41,27,.22);transform:rotate(1deg);color:#79563f}
+.mini-calendar>b{font:600 8px/1 "DM Sans",sans-serif;letter-spacing:.13em;margin:0 0 5px}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);width:100%;text-align:center}
+.weekdays{font:600 5px/1.4 "DM Sans",sans-serif;color:#a36a50;margin-bottom:3px}
+.days{grid-auto-rows:10px;font:6px/10px "DM Sans",sans-serif;color:#705b49}
+.days i,.weekdays i{font-style:normal}
+.days i:nth-child(34){color:#a9473d}
+@media(max-width:760px){
+  .tree-stage{height:610px}
+  .envelope{left:27%;top:20%}
+  .calendar{left:49%;top:40%}
+  .present{left:12%;top:64%}
+  .cassette{right:7%;top:66%}
+  .letter-image{width:66px;height:47px}
+  .gift-image{width:68px;height:68px}
+  .cassette-image{width:78px;height:52px}
+  .mini-calendar{width:61px;height:80px;padding:4px}
+  .days{grid-auto-rows:8px;font-size:5px;line-height:8px}
+  .weekdays{font-size:4px}
+}
+
+
+/* Ornamentos pequenos e realmente sobre os galhos */
+.tree-stage{width:100%;max-width:700px;margin-inline:auto;isolation:isolate}
+.real-tree{width:min(100%,650px);height:100%;object-fit:contain;object-position:center bottom}
+.tree-gift{z-index:5;width:max-content;max-width:100%;transform-origin:50% -12px;filter:drop-shadow(0 2px 2px rgba(24,18,12,.25));}
+.tree-gift:hover,.tree-gift:focus-visible{transform:scale(1.07) rotate(-2deg);filter:drop-shadow(0 0 7px rgba(227,180,83,.85))}
+.hanging-string{top:-13px;height:14px;width:1px;opacity:.85}
+.envelope{left:25%;top:27%}
+.calendar{left:47%;top:43%}
+.present{left:22%;top:66%}
+.cassette{left:61%;top:68%;right:auto}
+.envelope-art{position:relative;display:block;width:52px;height:34px;background:linear-gradient(145deg,#fffdf5,#e7d8c1);border:1px solid #bda98c;box-shadow:inset 0 0 0 2px #fff9;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envelope-art:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#c8b69e 50%,transparent 52%),linear-gradient(215deg,transparent 49%,#c8b69e 50%,transparent 52%)}
+.envelope-art i{position:absolute;z-index:2;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#d86c5d,#8f292d 75%);border:1px solid #d5ad70}
+.envelope-art b{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font-size:3px;color:#f2d5a0}
+.calendar-art{display:flex;flex-direction:column;align-items:center;width:48px;height:64px;padding:7px 4px 4px;background:linear-gradient(145deg,#fffaf0,#e9ddc9);border:1px solid #c7b18f;border-top:5px solid #8e6548;box-shadow:0 2px 4px #2a1b1525;color:#765a45;transform:rotate(.5deg)}
+.calendar-art>b{font:600 6px/1 "DM Sans",sans-serif;letter-spacing:.1em;margin-bottom:4px}
+.calendar-art .weekdays{font:600 4px/1.3 "DM Sans",sans-serif;color:#a36a50;margin-bottom:2px}
+.calendar-art .days{grid-auto-rows:6px;font:4px/6px "DM Sans",sans-serif;color:#705b49}
+.gift-art{position:relative;display:block;width:48px;height:39px;margin-top:8px;background:linear-gradient(90deg,#9e3936 0 42%,#e2c18a 42% 57%,#9e3936 57%);border:1px solid #7c302e;box-shadow:inset 0 0 0 2px #ffffff24}
+.gift-art:before{content:"";position:absolute;left:-1px;right:-1px;top:8px;height:5px;background:#d9bd83}
+.gift-art i{position:absolute;left:18px;top:-12px;width:13px;height:12px;border:3px solid #31533b;border-radius:80% 80% 15% 80%;transform:rotate(28deg)}
+.gift-art b{position:absolute;left:20px;top:13px;color:#f3d9a5;font-size:9px}
+.gift-art em{position:absolute;left:22px;top:-4px;width:5px;height:7px;background:#31533b;border-radius:50%}
+.cassette-art{position:relative;display:block;width:57px;height:35px;border-radius:3px;background:linear-gradient(#2e2b29 0 13%,#e6ded0 13% 75%,#aaa092 75%);border:2px solid #302c29;box-shadow:inset 0 0 0 1px #777}
+.cassette-art:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:#bd5548;border-block:1px solid #d7a46c}
+.cassette-art i,.cassette-art b{position:absolute;top:15px;width:10px;height:10px;border:2px solid #37332f;border-radius:50%;background:radial-gradient(circle,#b7afa1 0 20%,#48433d 30% 100%)}
+.cassette-art i{left:9px}.cassette-art b{right:9px}
+.cassette-art em{position:absolute;bottom:3px;left:22px;width:10px;height:3px;background:#38332f}
+@media(max-width:760px){
+ .tree-stage{height:610px;max-width:520px}
+ .envelope{left:25%;top:25%}
+ .calendar{left:47%;top:41%}
+ .present{left:20%;top:64%}
+ .cassette{left:61%;top:66%}
+ .envelope-art{width:45px;height:30px}
+ .calendar-art{width:43px;height:58px}
+ .gift-art{width:43px;height:35px}
+ .cassette-art{width:51px;height:32px}
+}
+
+
+/* Correção baseada na captura real: todos os ornamentos ancorados na copa */
+@media (min-width:761px){
+  .envelope{left:39%;top:27%}
+  .calendar{left:47%;top:43%}
+  .present{left:39%;top:66%}
+  .cassette{left:58%;top:67%;right:auto}
+  .envelope-art{width:44px;height:29px}
+  .calendar-art{width:43px;height:58px}
+  .gift-art{width:41px;height:34px}
+  .cassette-art{width:49px;height:30px}
+}
+@media (max-width:760px){
+  .envelope{left:35%;top:25%}
+  .calendar{left:47%;top:41%}
+  .present{left:32%;top:64%}
+  .cassette{left:57%;top:66%;right:auto}
+}
+
+
+/* Carta: pequeno deslocamento horizontal e acabamento de papel mais natural */
+@media (min-width:761px){
+  .envelope{left:44%}
+}
+@media (max-width:760px){
+  .envelope{left:40%}
+}
+.envelope-art{
+  width:48px;
+  height:33px;
+  overflow:hidden;
+  border:1px solid #b7a184;
+  border-radius:1px;
+  background:
+    radial-gradient(ellipse at 20% 20%,rgba(255,255,255,.75),transparent 55%),
+    linear-gradient(135deg,#f8f0df 0%,#e8dcc5 52%,#f5ecd9 100%);
+  box-shadow:0 3px 7px rgba(25,17,10,.28),inset 0 0 5px rgba(119,87,53,.13);
+}
+.envelope-art:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(34deg,transparent 49%,rgba(154,126,94,.55) 49.7%,transparent 51%),
+    linear-gradient(146deg,transparent 49%,rgba(154,126,94,.55) 49.7%,transparent 51%),
+    linear-gradient(to bottom,rgba(255,255,255,.22),transparent 42%);
+}
+.envelope-art:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;height:17px;
+  background:linear-gradient(180deg,#fff8e9,#e8dcc7);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  filter:drop-shadow(0 1px 1px rgba(87,61,38,.35));
+}
+.envelope-art i{
+  width:11px;height:11px;
+  background:radial-gradient(circle at 32% 28%,#e47a68 0%,#a83235 48%,#6e2028 100%);
+  border:1px solid #d6aa70;
+  box-shadow:0 1px 2px rgba(30,12,8,.4),inset 0 0 2px rgba(255,220,180,.45);
+}
+@media(max-width:760px){
+  .envelope-art{width:44px;height:30px}
+}
+
+/* ===== Noite de Natal + enfeites realistas ===== */
+.scene{background:radial-gradient(ellipse at 68% 55%,rgba(255,184,92,.24),transparent 45%),linear-gradient(#0c1b2e,#132c33 65%,#0d2119)}
+.copy h1,.copy .instruction{color:#fbf1dc}
+.back-link,.copy-flourish,footer,footer span,.top-decor{color:#efd9a8}
+.tree-stage .tree-gift{filter:drop-shadow(0 6px 5px #0009);animation:balanco 4s ease-in-out infinite;transition:scale .25s,filter .25s}
+.tree-stage .calendar{animation-delay:-1s}.tree-stage .present{animation-delay:-2s}.tree-stage .cassette{animation-delay:-3s}
+.tree-stage .tree-gift:hover,.tree-stage .tree-gift:focus-visible{scale:1.18;transform:none;animation:balanco .9s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffe2a0) drop-shadow(0 0 16px #ffb54a)}
+.tree-stage .tree-gift:active{scale:1.05}
+.tree-stage .tree-gift.saindo{scale:1.5;opacity:0;transition:.45s}
+@keyframes balanco{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.tree-gift .hanging-string{width:2px;top:-18px;height:20px;background:linear-gradient(90deg,#8a6420,#ffe6a8,#8a6420)}
+.tree-gift::before{content:"";position:absolute;z-index:4;left:calc(50% - 7px);top:-5px;width:14px;height:8px;border-radius:3px;background:repeating-linear-gradient(90deg,#8a6420 0 2px,#f7dc9c 2px 4px)}
+.tree-gift::after{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;padding:3px 9px;border-radius:20px;background:#fbf1dcf2;color:#4a1218;font:600 11px "DM Sans",sans-serif;box-shadow:0 3px 8px #0007;opacity:0;transition:opacity .2s;pointer-events:none}
+.tree-gift:hover::after,.tree-gift:focus-visible::after{opacity:1}
+@media(hover:none){.tree-gift::after{opacity:1}}
+.tree-gift.envelope::after{content:"Cartinha"}.tree-gift.calendar::after{content:"Calendário"}.tree-gift.present::after{content:"Surpresa"}.tree-gift.cassette::after{content:"Música"}
+.tree-stage .envelope-art{width:56px;height:38px;border:0;border-radius:3px;background:linear-gradient(145deg,#c93e47,#7c1821);box-shadow:inset 0 1px #fff5,inset 0 -3px 6px #0005}
+.tree-stage .envelope-art::before{content:"";position:absolute;inset:0 0 40%;background:linear-gradient(#a92a33,#d4525a);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 1px #0007)}
+.tree-stage .envelope-art::after{display:none}
+.tree-stage .envelope-art i{top:58%;width:13px;height:13px;border:0;background:radial-gradient(circle at 35% 30%,#ffe7a8,#a87520);box-shadow:0 2px 3px #0008}
+.tree-stage .calendar-art{border-radius:5px;border-top:7px solid #a3222c;box-shadow:inset -3px -4px 7px #7a552033,inset 2px 2px #fff,2px 2px 0 #cbb48c}
+.tree-stage .gift-art{border-radius:3px;background:linear-gradient(105deg,transparent 40%,#a97b25 40%,#ffe4a0 49%,#a97b25 60%,transparent 60%),linear-gradient(115deg,#cf434a,#8d1c25 55%,#5c0f17);box-shadow:inset 0 2px 1px #fff5,inset -5px -5px 8px #0005}
+.tree-stage .cassette-art{border-radius:5px;box-shadow:inset 0 2px 2px #fff8,inset -3px -3px 6px #0007}
+@media(prefers-reduced-motion:reduce){.tree-stage .tree-gift{animation:none}}
+
+/* ===== Sala do chalé ===== */
+.scene{background:radial-gradient(ellipse at 65% 60%,#ffbe6455,transparent 55%),repeating-linear-gradient(90deg,#0000 0 108px,#1c0d0699 108px 112px),linear-gradient(#4a2a18,#6b3e22)}
+.tree-glow{opacity:.6}
+.guirlanda{position:absolute;inset:0 0 auto;z-index:2;pointer-events:none}.guirlanda svg{display:block;width:100%;height:90px}
+.composition{padding-top:40px}
+.tree-stage::after{content:"";position:absolute;z-index:0;left:50%;translate:-50% 0;width:200vw;bottom:-120px;height:190px;background:repeating-linear-gradient(#0000 0 22px,#1c0d0688 22px 24px),linear-gradient(#8a5a32,#4d2c17);border-top:10px solid #3a2012}
+.tree-stage::before{content:"";position:absolute;z-index:1;left:12%;right:12%;bottom:-28px;height:58px;border-radius:50%;background:radial-gradient(ellipse,#1a0a04cc 25%,#8d1c25 45%,#8d1c25 62%,#e2c18a 64% 67%,#8d1c25 69%);box-shadow:0 5px 10px #0007}
+footer{color:#f3e3c0;padding-top:45px}
+.copy{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:0}
+.copy .instruction{margin-top:30px}.copy-flourish{display:none}
+.lareira{width:min(100%,360px);margin-top:auto;margin-bottom:-22px;filter:drop-shadow(0 10px 10px #0008)}
+.fogo{transform-origin:150px 215px;animation:fogo .8s ease-in-out infinite alternate}
+@keyframes fogo{to{transform:scale(.96,1.08)}}
+.tree-stage .tree-gift{animation:none;filter:drop-shadow(0 4px 3px #0008)}
+@media(max-width:760px){.lareira{display:none}.composition{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){.fogo{animation:none}}
+.tree-stage .tree-gift{scale:1.25}
+.tree-stage .tree-gift:hover,.tree-stage .tree-gift:focus-visible{scale:1.45;animation:balanco 1s ease-in-out infinite}
+.tree-stage .tree-gift.saindo{scale:1.8}
+
+/* v3: cursiva, sem lareira nem rótulos, árvore proporcional no celular */
+.scene{background:url(assets/parede.jpg) center/cover}
+.copy h1{font:400 clamp(60px,7.5vw,112px)/1.05 "Great Vibes",cursive;letter-spacing:0;color:#f6d99a;text-shadow:0 4px 12px #000a}
+.copy .instruction{font:400 clamp(30px,3vw,44px)/1.2 "Great Vibes",cursive;letter-spacing:0}
+.copy{justify-content:center}
+.tree-gift::after{display:none!important}
+.tree-stage{height:auto!important;min-height:0!important;width:min(100%,56svh,600px)!important;max-width:none!important;aspect-ratio:2/3;justify-self:center}
+.tree-stage .real-tree{width:100%;height:100%}
+.tree-stage::after{background:url(assets/piso.jpg) center/cover;box-shadow:inset 0 14px 20px #0008}
+.tree-stage .tree-gift{translate:-50% -50%;right:auto}
+.tree-stage .envelope{left:49%;top:29%}.tree-stage .calendar{left:52%;top:47%}.tree-stage .present{left:38%;top:69%}.tree-stage .cassette{left:66%;top:69%}
+@media(max-width:760px){
+ .scene{padding:20px 12px}
+ .composition{display:flex;flex-direction:column;min-height:0;padding-top:56px}
+ .copy{width:100%;align-items:center;text-align:center;padding:0}
+ .back-link{margin:0 0 6px}.copy h1{font-size:15vw}.copy .instruction{margin:8px 0 16px}
+ .tree-stage{width:100%!important;max-width:440px!important}
+}
+
+/* v4: cursiva só no título */
+.copy h1{font-size:clamp(56px,6.5vw,92px)}
+.copy .instruction{font:italic 500 clamp(21px,2vw,28px)/1.3 "Cormorant Garamond",serif}
+@media(max-width:760px){.copy h1{font-size:13vw}}

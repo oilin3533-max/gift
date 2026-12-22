@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1b2e">
+  <title>Uma surpresa de Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet"></head>
+<body>
+  <main class="scene" id="scene">
+    <div class="paper-grain" aria-hidden="true"></div>
+    <span class="corner-sprig sprig-one" aria-hidden="true">✳</span>
+    <span class="corner-sprig sprig-two" aria-hidden="true">✳</span>
+    <span class="tiny-star star-one" aria-hidden="true">✦</span>
+    <span class="tiny-star star-two" aria-hidden="true">✧</span>
+    <span class="tiny-star star-three" aria-hidden="true">✦</span>
+
+    <section class="opening" id="opening" aria-label="Envelope de Natal">
+      <h1>Um presentinho<br><em>para você</em></h1>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="ribbon ribbon-back" aria-hidden="true"></div>
+        <div class="envelope">
+          <div class="envelope-back"></div>
+        <div class="letter-peek" aria-hidden="true">
+          <span>Feliz Natal</span>
+          <small>com carinho...</small>
+        </div>
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+          <div class="flap"></div>
+          <div class="wax-seal"><span>✦</span></div>
+        </div>
+        <div class="ribbon ribbon-front" aria-hidden="true"></div>
+        <span class="envelope-holly holly-left" aria-hidden="true">❧</span>
+        <span class="envelope-holly holly-right" aria-hidden="true">❧</span>
+      </div>
+
+      <button class="open-button" id="openButton" type="button">
+        <span>Abra aqui</span><span class="button-arrow">↗</span>
+      </button>
+    </section>
+
+    <section class="greeting" id="greeting" aria-hidden="true">
+      <div class="greeting-card">
+        <div class="card-topline"><span>✦</span> UMA MENSAGEM ESPECIAL <span>✦</span></div>
+        <div class="card-holly">❧</div>
+        <div class="photo-frame" >
+          <img class="foto" src="assets/foto.jpg" alt="Foto de uma lembrança especial">
+          <span class="photo-tape"></span>
+        </div>
+        <p class="card-kicker">com todo carinho</p>
+        <h2>Feliz <em>Natal!</em></h2>
+        <div class="divider"><span>✧</span></div>
+        <p class="card-message">Que a magia desta época<br>encha seus dias de alegria,<br>afeto e momentos bonitos.</p>
+        <p class="card-signoff">Com carinho, ♡</p>
+        <div class="card-footer">E que venha um novo ano cheio de coisas boas.</div>
+      </div>
+      <a class="continue-button" href="arvore.html">Descobrir os presentes <span>↗</span></a>
+      <button class="restart-button" id="restartButton" type="button">Voltar ao envelope</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+  <script src="neve.js"></script>
+</body>
+</html>
